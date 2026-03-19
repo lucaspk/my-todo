@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Todo - Refined Single File</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="container">
+      <header class="hero">
+        <div>
+          <h1>My Tasks</h1>
+        </div>
+
+        <div class="stats-card">
+          <div class="stats-label">Progress</div>
+          <div class="stats-value" id="stats-value">0%</div>
+          <div class="stats-sub" id="stats-sub">0 of 0 completed</div>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <div class="tabs-row">
+          <div class="tabs" role="tablist" aria-label="Task filters">
+            <button class="tab active" id="tab-all" onclick="switchTab('all')" role="tab" aria-selected="true">All Tasks</button>
+            <button class="tab" id="tab-completed" onclick="switchTab('completed')" role="tab" aria-selected="false">Completed</button>
+          </div>
+
+          <div class="toolbar-meta" id="toolbar-meta">0 active tasks</div>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="todo-input" placeholder="Add a new task..." onkeypress="handleEnter(event)" />
+          <button id="add-btn" onclick="addTodo()">Add Task</button>
+        </div>
+      </section>
+
+      <section class="list-shell">
+        <div class="list-header">
+          <div class="list-title" id="list-title">All tasks</div>
+          <div class="list-hint">Double click to edit • Drag to reorder</div>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <div class="footer-row">
+          <div id="footer-summary">Nothing here yet</div>
+          <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
