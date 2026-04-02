@@ -1,5 +1,31 @@
- let todos = JSON.parse(localStorage.getItem('my-todos')) || [];
-    let currentTab = 'all';
+    const STORAGE_KEY = 'my-todo-db';
+
+    function newId() {
+      return Date.now() + Math.floor(Math.random() * 1000);
+    }
+
+    function loadDb() {
+      // Migration from older versions that stored a single list in `my-todos`.
+      const legacy = JSON.parse(localStorage.getItem('my-todos') || 'null');
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+
+      if (raw && typeof raw === 'object') {
+        return {
+          today: Array.isArray(raw.today) ? raw.today : [],
+          repo: Array.isArray(raw.repo) ? raw.repo : [],
+          completed: Array.isArray(raw.completed) ? raw.completed : []
+        };
+      }
+
+      if (Array.isArray(legacy)) {
+        return { today: legacy, repo: [], completed: [] };
+      }
+
+      return { today: [], repo: [], completed: [] };
+    }
+
+    let db = loadDb();
+    let currentTab = 'today'; // today | completed | all(repo)
     let dragIndex = null;
 
     const input = document.getElementById('todo-input');
@@ -11,16 +37,27 @@
     const footerSummary = document.getElementById('footer-summary');
 
     function save() {
-      localStorage.setItem('my-todos', JSON.stringify(todos));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       render();
+    }
+
+    function getActiveListKey() {
+      // "All tasks" is the repository view.
+      if (currentTab === 'all') return 'repo';
+      if (currentTab === 'completed') return 'completed';
+      return 'today';
+    }
+
+    function getActiveList() {
+      return db[getActiveListKey()];
     }
 
     function addTodo() {
       const text = input.value.trim();
       if (!text) return;
 
-      todos.unshift({
-        id: Date.now(),
+      db.today.unshift({
+        id: newId(),
         text,
         done: false
       });
@@ -35,19 +72,22 @@
     }
 
     function deleteTodo(id) {
-      todos = todos.filter(t => t.id !== id);
+      const key = getActiveListKey();
+      db[key] = db[key].filter(t => t.id !== id);
       save();
     }
 
     function toggleTodo(id) {
-      todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      const key = getActiveListKey();
+      db[key] = db[key].map(t => t.id === id ? { ...t, done: !t.done } : t);
       save();
     }
 
     function clearCompleted() {
-      const hasCompleted = todos.some(t => t.done);
+      const key = getActiveListKey();
+      const hasCompleted = db[key].some(t => t.done);
       if (!hasCompleted) return;
-      todos = todos.filter(t => !t.done);
+      db[key] = db[key].filter(t => !t.done);
       save();
     }
 
@@ -80,7 +120,8 @@
       const finishEdit = () => {
         const newText = editInput.value.trim();
         if (newText && newText !== originalText) {
-          todos = todos.map(t => t.id === id ? { ...t, text: newText } : t);
+          const key = getActiveListKey();
+          db[key] = db[key].map(t => t.id === id ? { ...t, text: newText } : t);
           save();
         } else {
           render();
@@ -108,12 +149,14 @@
       const targetVisibleItem = visibleTodos[index];
       if (!draggedVisibleItem || !targetVisibleItem) return;
 
-      const from = todos.findIndex(t => t.id === draggedVisibleItem.id);
-      const to = todos.findIndex(t => t.id === targetVisibleItem.id);
+      const key = getActiveListKey();
+      const list = db[key];
+      const from = list.findIndex(t => t.id === draggedVisibleItem.id);
+      const to = list.findIndex(t => t.id === targetVisibleItem.id);
       if (from === -1 || to === -1) return;
 
-      const [draggedItem] = todos.splice(from, 1);
-      todos.splice(to, 0, draggedItem);
+      const [draggedItem] = list.splice(from, 1);
+      list.splice(to, 0, draggedItem);
       dragIndex = index;
       render();
     }
@@ -125,22 +168,26 @@
     }
 
     function getFilteredTodos() {
-      return todos.filter(t => {
-        if (currentTab === 'completed') return t.done;
+      const list = getActiveList();
+      return list.filter(t => {
         return true;
       });
     }
 
     function updateMeta(filtered) {
-      const total = todos.length;
-      const completed = todos.filter(t => t.done).length;
+      const list = getActiveList();
+      const total = list.length;
+      const completed = list.filter(t => t.done).length;
       const active = total - completed;
       const percent = total ? Math.round((completed / total) * 100) : 0;
 
       statsValue.textContent = `${percent}%`;
       statsSub.textContent = `${completed} of ${total} completed`;
       toolbarMeta.textContent = `${active} active task${active === 1 ? '' : 's'}`;
-      listTitle.textContent = currentTab === 'completed' ? 'Completed tasks' : 'All tasks';
+      listTitle.textContent =
+        currentTab === 'completed' ? 'Completed tasks' :
+        currentTab === 'all' ? 'All tasks (repository)' :
+        'Today tasks';
 
       if (!total) {
         footerSummary.textContent = 'Nothing here yet';
@@ -154,10 +201,35 @@
     function renderEmptyState() {
       const li = document.createElement('li');
       li.className = 'empty-state';
-      li.innerHTML = currentTab === 'completed'
-        ? '<div><strong>No completed tasks yet</strong>Finish something and it will appear here.</div>'
-        : '<div><strong>Your list is empty</strong>Add your first task to get started.</div>';
+      li.innerHTML =
+        currentTab === 'completed'
+          ? '<div><strong>No completed tasks yet</strong>Move completed items here to keep a history.</div>'
+          : currentTab === 'all'
+          ? '<div><strong>Your repository is empty</strong>Add tasks today, then move them here when needed.</div>'
+          : '<div><strong>Your today list is empty</strong>Add your first task to get started.</div>';
       listContainer.appendChild(li);
+    }
+
+    function moveToToday(id) {
+      const idx = db.repo.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      const [item] = db.repo.splice(idx, 1);
+      db.today.unshift(item);
+      save();
+    }
+
+    function moveCompletedToCompletedTab() {
+      if (currentTab !== 'today' && currentTab !== 'all') return;
+      const sourceKey = currentTab === 'all' ? 'repo' : 'today';
+      const source = db[sourceKey];
+      const moved = source.filter(t => t.done);
+      if (!moved.length) return;
+
+      db[sourceKey] = source.filter(t => !t.done);
+      // Keep the most recently "moved" at the top.
+      db.completed = moved.reverse().concat(db.completed);
+      save();
+      switchTab('completed');
     }
 
     function render() {
@@ -165,6 +237,12 @@
 
       const filtered = getFilteredTodos();
       updateMeta(filtered);
+
+      const moveCompletedBtn = document.getElementById('move-completed-btn');
+      if (moveCompletedBtn) {
+        const show = currentTab === 'today' || currentTab === 'all';
+        moveCompletedBtn.style.display = show ? '' : 'none';
+      }
 
       if (!filtered.length) {
         renderEmptyState();
@@ -195,6 +273,7 @@
           </div>
 
           <div class="todo-meta">
+            ${currentTab === 'all' ? `<button class="btn-move" onclick="moveToToday(${todo.id})" aria-label="Move to today tasks">Move</button>` : ''}
             <button class="btn-del" onclick="deleteTodo(${todo.id})" aria-label="Delete task">✕</button>
           </div>
         `;

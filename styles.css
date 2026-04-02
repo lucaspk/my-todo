@@ -433,6 +433,28 @@
       color: var(--danger);
     }
 
+    .btn-move {
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      background: rgba(99, 102, 241, 0.08);
+      color: var(--primary-strong);
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: -0.01em;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-move:hover {
+      background: rgba(99, 102, 241, 0.14);
+      border-color: rgba(99, 102, 241, 0.32);
+      transform: translateY(-1px);
+    }
+
     .edit-input {
       width: 100%;
       min-width: 0;
@@ -477,6 +499,13 @@
       font-weight: 600;
     }
 
+    .footer-actions {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
     .clear-btn {
       border: none;
       background: transparent;
@@ -491,6 +520,25 @@
     .clear-btn:hover {
       color: var(--danger);
       background: rgba(239, 68, 68, 0.07);
+    }
+
+    .move-completed-btn {
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: rgba(16, 185, 129, 0.1);
+      color: #047857;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .move-completed-btn:hover {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.32);
+      transform: translateY(-1px);
     }
 
     @media (max-width: 640px) {

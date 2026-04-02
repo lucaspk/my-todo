@@ -24,8 +24,9 @@
       <section class="toolbar">
         <div class="tabs-row">
           <div class="tabs" role="tablist" aria-label="Task filters">
-            <button class="tab active" id="tab-all" onclick="switchTab('all')" role="tab" aria-selected="true">All Tasks</button>
+            <button class="tab active" id="tab-today" onclick="switchTab('today')" role="tab" aria-selected="true">Today tasks</button>
             <button class="tab" id="tab-completed" onclick="switchTab('completed')" role="tab" aria-selected="false">Completed</button>
+            <button class="tab" id="tab-all" onclick="switchTab('all')" role="tab" aria-selected="false">All tasks</button>
           </div>
 
           <div class="toolbar-meta" id="toolbar-meta">0 active tasks</div>
@@ -47,7 +48,10 @@
 
         <div class="footer-row">
           <div id="footer-summary">Nothing here yet</div>
-          <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+          <div class="footer-actions">
+            <button class="move-completed-btn" id="move-completed-btn" onclick="moveCompletedToCompletedTab()">Move completed</button>
+            <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+          </div>
         </div>
       </section>
     </div>
