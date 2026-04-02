@@ -7,55 +7,45 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <div class="container">
-      <header class="hero">
-        <div>
-          <h1>My Tasks</h1>
-        </div>
+  <main class="app">
+    <header class="app-header">
+      <div class="title-row">
+        <h1 class="app-title">My Tasks</h1>
+        <div class="meta" id="stats-sub">0 of 0 completed</div>
+      </div>
 
-        <div class="stats-card">
-          <div class="stats-label">Progress</div>
-          <div class="stats-value" id="stats-value">0%</div>
-          <div class="stats-sub" id="stats-sub">0 of 0 completed</div>
-        </div>
-      </header>
+      <!-- Keep existing logic hooks but remove from UI -->
+      <div class="sr-only" id="stats-value">0%</div>
+      <div class="sr-only" id="toolbar-meta">0 active tasks</div>
+      <div class="sr-only" id="list-title">All tasks</div>
+      <div class="sr-only" aria-hidden="true"><div class="progress-bar"></div></div>
+    </header>
 
-      <section class="toolbar">
-        <div class="tabs-row">
-          <div class="tabs" role="tablist" aria-label="Task filters">
-            <button class="tab active" id="tab-today" onclick="switchTab('today')" role="tab" aria-selected="true">Today tasks</button>
-            <button class="tab" id="tab-completed" onclick="switchTab('completed')" role="tab" aria-selected="false">Completed</button>
-            <button class="tab" id="tab-all" onclick="switchTab('all')" role="tab" aria-selected="false">All tasks</button>
-          </div>
+    <section class="composer" aria-label="Add a task">
+      <div class="input-group">
+        <input type="text" id="todo-input" placeholder="Add a task…" onkeypress="handleEnter(event)" />
+        <button id="add-btn" onclick="addTodo()">Add</button>
+      </div>
+    </section>
 
-          <div class="toolbar-meta" id="toolbar-meta">0 active tasks</div>
-        </div>
+    <nav class="tabs" role="tablist" aria-label="Task filters">
+      <button class="tab active" id="tab-today" onclick="switchTab('today')" role="tab" aria-selected="true">Today</button>
+      <button class="tab" id="tab-completed" onclick="switchTab('completed')" role="tab" aria-selected="false">Completed</button>
+      <button class="tab" id="tab-all" onclick="switchTab('all')" role="tab" aria-selected="false">All</button>
+    </nav>
 
-        <div class="input-group">
-          <input type="text" id="todo-input" placeholder="Add a new task..." onkeypress="handleEnter(event)" />
-          <button id="add-btn" onclick="addTodo()">Add Task</button>
-        </div>
-      </section>
+    <section class="list" aria-label="Tasks">
+      <ul id="todo-list" class="todo-list"></ul>
+    </section>
 
-      <section class="list-shell">
-        <div class="list-header">
-          <div class="list-title" id="list-title">All tasks</div>
-          <div class="list-hint">Double click to edit • Drag to reorder</div>
-        </div>
-
-        <ul id="todo-list" class="todo-list"></ul>
-
-        <div class="footer-row">
-          <div id="footer-summary">Nothing here yet</div>
-          <div class="footer-actions">
-            <button class="move-completed-btn" id="move-completed-btn" onclick="moveCompletedToCompletedTab()">Move completed</button>
-            <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
+    <footer class="footer-row">
+      <div class="footer-summary" id="footer-summary">Nothing here yet</div>
+      <div class="footer-actions">
+        <button class="move-completed-btn" id="move-completed-btn" onclick="moveCompletedToCompletedTab()">Archive completed</button>
+        <button class="clear-btn" onclick="clearCompleted()">Delete completed</button>
+      </div>
+    </footer>
+  </main>
 
   <script src="app.js"></script>
 </body>

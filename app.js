@@ -35,6 +35,7 @@
     const toolbarMeta = document.getElementById('toolbar-meta');
     const listTitle = document.getElementById('list-title');
     const footerSummary = document.getElementById('footer-summary');
+    const progressBar = document.querySelector('.progress-bar');
 
     function save() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
@@ -184,6 +185,7 @@
       statsValue.textContent = `${percent}%`;
       statsSub.textContent = `${completed} of ${total} completed`;
       toolbarMeta.textContent = `${active} active task${active === 1 ? '' : 's'}`;
+      if (progressBar) progressBar.style.width = `${percent}%`;
       listTitle.textContent =
         currentTab === 'completed' ? 'Completed tasks' :
         currentTab === 'all' ? 'All tasks (repository)' :
@@ -215,6 +217,14 @@
       if (idx === -1) return;
       const [item] = db.repo.splice(idx, 1);
       db.today.unshift(item);
+      save();
+    }
+
+    function moveToRepo(id) {
+      const idx = db.today.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      const [item] = db.today.splice(idx, 1);
+      db.repo.unshift(item);
       save();
     }
 
@@ -273,8 +283,14 @@
           </div>
 
           <div class="todo-meta">
-            ${currentTab === 'all' ? `<button class="btn-move" onclick="moveToToday(${todo.id})" aria-label="Move to today tasks">Move</button>` : ''}
-            <button class="btn-del" onclick="deleteTodo(${todo.id})" aria-label="Delete task">✕</button>
+            ${
+              currentTab === 'today'
+                ? `<button class="btn-move" onclick="moveToRepo(${todo.id})" aria-label="Move to all tasks">Move</button>`
+                : currentTab === 'all'
+                ? `<button class="btn-move" onclick="moveToToday(${todo.id})" aria-label="Move to today tasks">Move</button>`
+                : ''
+            }
+            <button class="btn-del" onclick="deleteTodo(${todo.id})" aria-label="Delete task">×</button>
           </div>
         `;
 
