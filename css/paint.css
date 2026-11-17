@@ -1,0 +1,157 @@
+/* Paint */
+.paint-wrap{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paint-toolbar{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--paint-toolbar-bg);
+}
+
+.paint-toolbar-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paint-toolbar-row--secondary{
+  padding-top: 10px;
+  border-top: 1px solid var(--subtle-strong);
+}
+
+.paint-group--tools,
+.paint-group--actions{
+  flex-wrap: wrap;
+}
+
+.paint-group{
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.paint-tool,
+.paint-action{
+  padding: 6px 12px;
+  border: 1px solid var(--paint-btn-border);
+  background: var(--paint-btn-bg);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font: inherit;
+}
+
+.paint-tool.active{
+  background: var(--paint-tool-active-bg);
+  color: var(--paint-tool-active-fg);
+  border-color: var(--paint-tool-active-bg);
+}
+
+.paint-action:disabled{
+  opacity: 0.4;
+  cursor: default;
+}
+
+.paint-swatch{
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  padding: 0;
+  cursor: pointer;
+}
+
+.paint-swatch.active{
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+#panel-paint input[type="range"]{ width: 140px; }
+#panel-paint input[type="range"]:disabled{ opacity: 0.4; }
+#panel-paint #size-value,
+#panel-paint #pencil-size-value,
+#panel-paint #eraser-size-value{
+  min-width: 28px;
+  font-size: 14px;
+}
+
+.paint-color-picker-label{
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+#paint-color-picker{
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid var(--swatch-border);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+#paint-color-picker::-webkit-color-swatch-wrapper{
+  padding: 2px;
+}
+
+#paint-color-picker::-webkit-color-swatch{
+  border: none;
+  border-radius: 50%;
+}
+
+.paint-canvas-area{
+  width: 100%;
+  height: clamp(440px, 72vh, 980px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paint-board);
+}
+
+#paint-canvas{
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--paint-board);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#paint-canvas.paint-canvas--eraser{
+  cursor: cell;
+}
+
+#panel-paint .paint-toolbar label{
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px){
+  .paint-group--actions{
+    width: 100%;
+  }
+  .paint-group--actions .paint-action{
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .paint-toolbar-row--secondary{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .paint-canvas-area{
+    height: clamp(300px, 56vh, 720px);
+  }
+}

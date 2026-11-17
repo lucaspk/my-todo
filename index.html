@@ -1,52 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ultimate Todo - Refined Single File</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>My Todo</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/todo.css">
+  <link rel="stylesheet" href="css/paint.css">
+  <link rel="stylesheet" href="css/timer.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <main class="app">
-    <header class="app-header">
-      <div class="title-row">
-        <h1 class="app-title">My Tasks</h1>
-        <div class="meta" id="stats-sub">0 of 0 completed</div>
-      </div>
-
-      <!-- Keep existing logic hooks but remove from UI -->
-      <div class="sr-only" id="stats-value">0%</div>
-      <div class="sr-only" id="toolbar-meta">0 active tasks</div>
-      <div class="sr-only" id="list-title">All tasks</div>
-      <div class="sr-only" aria-hidden="true"><div class="progress-bar"></div></div>
+    <header class="app-chrome">
+      <nav class="app-tabs" role="tablist" aria-label="Seções do app">
+        <button type="button" class="app-tab active" id="app-tab-todo" data-panel="todo" role="tab" aria-selected="true" aria-controls="panel-todo">Todo</button>
+        <button type="button" class="app-tab" id="app-tab-paint" data-panel="paint" role="tab" aria-selected="false" aria-controls="panel-paint">Paint</button>
+        <button type="button" class="app-tab" id="app-tab-timer" data-panel="timer" role="tab" aria-selected="false" aria-controls="panel-timer">Timer</button>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false">
+        <span class="theme-toggle__icons" aria-hidden="true">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/>
+          </svg>
+        </span>
+        <span class="theme-toggle__thumb" aria-hidden="true"></span>
+      </button>
     </header>
 
-    <section class="composer" aria-label="Add a task">
-      <div class="input-group">
-        <input type="text" id="todo-input" placeholder="Add a task…" onkeypress="handleEnter(event)" />
-        <button id="add-btn" onclick="addTodo()">Add</button>
+    <section id="panel-todo" class="app-panel todo-panel" role="tabpanel" aria-labelledby="app-tab-todo">
+      <nav class="tabs tabs-segmented" role="tablist" aria-label="Listas">
+        <button type="button" class="tab active" id="tab-today" onclick="switchTab('today')" role="tab" aria-selected="true">
+          Hoje <span class="tab-count" id="count-today" hidden></span>
+        </button>
+        <button type="button" class="tab" id="tab-all" onclick="switchTab('all')" role="tab" aria-selected="false">
+          Todas <span class="tab-count" id="count-all" hidden></span>
+        </button>
+      </nav>
+
+      <div class="todo-progress" id="todo-progress" hidden>
+        <div class="todo-progress-line">
+          <span class="todo-progress-label" id="stats-sub"></span>
+          <span class="todo-progress-pct" id="stats-value"></span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="todo-progressbar">
+          <div class="progress-bar"></div>
+        </div>
+        <span class="sr-only" id="toolbar-meta"></span>
+        <span class="sr-only" id="list-title"></span>
+      </div>
+
+      <section class="composer" aria-label="Nova tarefa">
+        <div class="input-group">
+          <input type="text" id="todo-input" placeholder="O que você precisa fazer?" autocomplete="off" onkeydown="handleEnter(event)" />
+          <button type="button" id="add-btn" onclick="addTodo()">Adicionar</button>
+        </div>
+      </section>
+
+      <section class="list" aria-labelledby="list-title">
+        <div class="list-card">
+          <ul id="todo-list" class="todo-list"></ul>
+        </div>
+      </section>
+
+      <footer class="footer-row" id="todo-footer" hidden>
+        <p class="footer-summary" id="footer-summary"></p>
+        <div class="footer-actions">
+          <button type="button" class="clear-btn" id="clear-completed-btn" onclick="clearCompleted()" hidden>Excluir concluídas</button>
+        </div>
+      </footer>
+    </section>
+
+    <section id="panel-paint" class="app-panel" role="tabpanel" aria-labelledby="app-tab-paint" hidden>
+      <div class="paint-wrap">
+        <div class="paint-toolbar">
+          <div class="paint-toolbar-row">
+            <div class="paint-group paint-group--tools" role="group" aria-label="Ferramentas">
+              <button type="button" class="paint-tool paint-action active" data-tool="pencil" aria-pressed="true" title="Lápis (L)">Lápis</button>
+              <button type="button" class="paint-tool paint-action" data-tool="pen" aria-pressed="false" title="Caneta (P)">Caneta</button>
+              <button type="button" class="paint-tool paint-action" data-tool="eraser" aria-pressed="false" title="Borracha (B)">Borracha</button>
+            </div>
+            <div class="paint-group paint-group--actions">
+              <button type="button" class="paint-action" id="undo" disabled title="Desfazer (⌘Z)">Desfazer</button>
+              <button type="button" class="paint-action" id="redo" disabled title="Refazer (⌘⇧Z)">Refazer</button>
+              <button type="button" class="paint-action" id="paint-export">Salvar PNG</button>
+              <button type="button" class="paint-action" id="clear">Limpar tudo</button>
+            </div>
+          </div>
+          <div class="paint-toolbar-row paint-toolbar-row--secondary">
+            <section class="paint-group" id="paint-color-group" aria-label="Cores">
+              <button type="button" class="paint-swatch active" data-color="#000000" style="background:#000000" title="Preto" aria-pressed="true"></button>
+              <button type="button" class="paint-swatch" data-color="#e53935" style="background:#e53935" title="Vermelho" aria-pressed="false"></button>
+              <button type="button" class="paint-swatch" data-color="#1e88e5" style="background:#1e88e5" title="Azul" aria-pressed="false"></button>
+              <button type="button" class="paint-swatch" data-color="#43a047" style="background:#43a047" title="Verde" aria-pressed="false"></button>
+              <label class="paint-color-picker-label">
+                <span class="sr-only">Cor personalizada</span>
+                <input type="color" id="paint-color-picker" value="#000000" title="Cor personalizada">
+              </label>
+            </section>
+            <div class="paint-group" id="pencil-size-group" hidden>
+              <label for="pencil-size">Espessura do lápis</label>
+              <input type="range" id="pencil-size" min="1" max="8" value="2">
+              <span id="pencil-size-value">2</span>
+            </div>
+            <div class="paint-group" id="pen-size-group" hidden>
+              <label for="size">Ponta da caneta</label>
+              <input type="range" id="size" min="1" max="40" value="8">
+              <span id="size-value">8</span>
+            </div>
+            <div class="paint-group" id="eraser-size-group" hidden>
+              <label for="eraser-size">Tamanho da borracha</label>
+              <input type="range" id="eraser-size" min="1" max="80" value="16">
+              <span id="eraser-size-value">16</span>
+            </div>
+          </div>
+        </div>
+        <div class="paint-canvas-area">
+          <canvas id="paint-canvas" width="1000" height="750"></canvas>
+        </div>
       </div>
     </section>
 
-    <nav class="tabs" role="tablist" aria-label="Task filters">
-      <button class="tab active" id="tab-today" onclick="switchTab('today')" role="tab" aria-selected="true">Today</button>
-      <button class="tab" id="tab-completed" onclick="switchTab('completed')" role="tab" aria-selected="false">Completed</button>
-      <button class="tab" id="tab-all" onclick="switchTab('all')" role="tab" aria-selected="false">All</button>
-    </nav>
+    <section id="panel-timer" class="app-panel" role="tabpanel" aria-labelledby="app-tab-timer" hidden>
+      <div class="timer-card">
+        <div class="timer-face">
+          <input id="display" type="text" inputmode="numeric" value="05:00" aria-label="tempo (mm:ss)" title="Clique para editar o tempo">
+          <div class="timer-bar"><div id="progress"></div></div>
+          <div id="status">Pronto</div>
+        </div>
 
-    <section class="list" aria-label="Tasks">
-      <ul id="todo-list" class="todo-list"></ul>
-    </section>
+        <section class="timer-section">
+          <label class="timer-section-label" for="saved">Tempos</label>
+          <div class="timer-saved-row">
+            <select id="saved"></select>
+            <button type="button" id="save" class="timer-ghost" title="Salva o tempo atual no localStorage">Salvar atual</button>
+            <button type="button" id="remove" class="timer-ghost" disabled>Remover</button>
+          </div>
+        </section>
 
-    <footer class="footer-row">
-      <div class="footer-summary" id="footer-summary">Nothing here yet</div>
-      <div class="footer-actions">
-        <button class="move-completed-btn" id="move-completed-btn" onclick="moveCompletedToCompletedTab()">Archive completed</button>
-        <button class="clear-btn" onclick="clearCompleted()">Delete completed</button>
+        <div class="timer-controls">
+          <button type="button" id="reset" class="timer-ghost">Resetar</button>
+          <button type="button" id="toggle" class="timer-primary">Iniciar</button>
+        </div>
       </div>
-    </footer>
+    </section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/todo.js"></script>
+  <script src="js/paint.js"></script>
+  <script src="js/timer.js"></script>
 </body>
 </html>

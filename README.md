@@ -1,10 +1,54 @@
-## TODO
+# My Todo
 
-Simple todo list to use in my daily life.
+App estático com **Todo**, **Paint** e **Timer** em abas, tema claro/escuro e dados no `localStorage`.
 
-### Lists
+## Estrutura
 
-- **Today tasks**: your working list (what you plan to do today)
-- **All tasks**: a persistent repository (archive/history)
+```
+my-todo/
+├── index.html          # app principal (Todo + Paint + Timer)
+├── paint.html          # Paint avulso
+├── timer.html          # Timer avulso
+├── css/
+│   ├── base.css        # tokens, tema, layout, chrome
+│   ├── todo.css        # lista de tarefas
+│   ├── paint.css       # desenho
+│   └── timer.css       # cronômetro
+└── js/
+    ├── theme.js        # toggle claro/escuro (global)
+    ├── shell.js        # abas do index
+    ├── todo.js         # listas Hoje / Todas
+    ├── paint.js        # canvas e ferramentas
+    └── timer.js        # temporizador
+```
 
-Use the **Move** button on a Today task to move it into **All tasks**.
+## Como rodar
+
+Abra `index.html` no navegador (servidor local opcional).
+
+## Todo
+
+- **Hoje**: lista do dia
+- **Todas**: arquivo persistente (`localStorage`: `today` + `all`)
+- Mover entre listas, arrastar para reordenar, excluir concluídas
+
+## Tema
+
+Preferência em `localStorage` (`my-todo-theme`). Na primeira visita segue o sistema até você usar o toggle.
+
+
+
+# TODO
+[] DEVE SER POSSÍVEL EXPORTAR PRA JSON -> UM JSON GLOBAL COM TUDO
+[] REGISTRAR OUTRAS APLICAÇÕES NO README
+[] AQUI ESTÁ A LISTA DAS OUTRAS QUE DEVEM EXISTIR AQUI
+    [] HABIT TRACKER
+    [] PLANNER ANUAL
+    [] DIARIO DE GRATIDAO
+        - nota daquele dia de 0..5 -> frase pq?
+    [] Adaptar todo para ser kanban -> todo, wip, done?
+    [] lista de compras - supermercado - múltiplas listas?
+    [] lista de desejos / wishlist
+    [] gerador de senhas
+    []
+

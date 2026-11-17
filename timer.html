@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timer</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/timer.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="timer-page">
+  <main class="app timer-page-app">
+    <header class="standalone-chrome">
+      <p class="paint-page-back"><a href="index.html">← Voltar ao app</a></p>
+      <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false">
+        <span class="theme-toggle__icons" aria-hidden="true">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/>
+          </svg>
+        </span>
+        <span class="theme-toggle__thumb" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <section id="panel-timer" class="app-panel">
+      <div class="timer-card">
+        <div class="timer-face">
+          <input id="display" type="text" inputmode="numeric" value="05:00" aria-label="tempo (mm:ss)" title="Clique para editar o tempo">
+          <div class="timer-bar"><div id="progress"></div></div>
+          <div id="status">Pronto</div>
+        </div>
+
+        <section class="timer-section">
+          <label class="timer-section-label" for="saved">Tempos</label>
+          <div class="timer-saved-row">
+            <select id="saved"></select>
+            <button type="button" id="save" class="timer-ghost" title="Salva o tempo atual no localStorage">Salvar atual</button>
+            <button type="button" id="remove" class="timer-ghost" disabled>Remover</button>
+          </div>
+        </section>
+
+        <div class="timer-controls">
+          <button type="button" id="reset" class="timer-ghost">Resetar</button>
+          <button type="button" id="toggle" class="timer-primary">Iniciar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/timer.js"></script>
+</body>
+</html>

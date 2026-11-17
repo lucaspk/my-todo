@@ -1,68 +1,53 @@
-:root{
-  --bg: #fbfbfc;
-  --surface: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --border: rgba(17, 24, 39, 0.12);
-  --border-strong: rgba(17, 24, 39, 0.18);
-  --accent: #2563eb;
-  --danger: #dc2626;
-  --success: #16a34a;
-  --radius: 14px;
-}
-
-*{ box-sizing: border-box; }
-html{ color-scheme: light; }
-
-body{
-  margin: 0;
-  min-height: 100vh;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  padding: 40px 18px;
-}
-
-.app{
-  max-width: 720px;
-  margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px;
-}
-
-.app-header{
-  display: grid;
+/* Todo */
+.todo-panel{
+  display: flex;
+  flex-direction: column;
   gap: 14px;
-  margin-bottom: 14px;
 }
 
-.title-row{
+.todo-progress{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-progress-line{
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.app-title{
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.2;
-  font-weight: 640;
-  letter-spacing: -0.015em;
-}
-
-.meta{
-  color: var(--muted);
+.todo-progress-label{
   font-size: 13px;
   font-weight: 500;
-  white-space: nowrap;
+  color: var(--muted);
+}
+
+.todo-progress-pct{
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track{
+  height: 5px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-bar{
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--success), #22c55e);
+  transition: width 0.25s ease;
 }
 
 .composer{
-  margin-bottom: 10px;
+  margin: 0;
 }
 
 .input-group{
@@ -73,12 +58,12 @@ body{
   padding: 10px 10px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--input-bg);
 }
 
 .input-group:focus-within{
-  border-color: rgba(37, 99, 235, 0.35);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 3px var(--focus-glow);
 }
 
 #todo-input{
@@ -93,7 +78,7 @@ body{
 }
 
 #todo-input::placeholder{
-  color: rgba(107, 114, 128, 0.75);
+  color: var(--placeholder);
 }
 
 #add-btn{
@@ -101,7 +86,7 @@ body{
   border-radius: 10px;
   padding: 9px 12px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-on);
   cursor: pointer;
   font: inherit;
   font-weight: 600;
@@ -140,8 +125,61 @@ body{
   border-bottom-color: var(--accent);
 }
 
+.tabs-segmented{
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: none;
+  border-radius: 12px;
+  background: var(--segmented-bg);
+}
+
+.tabs-segmented .tab{
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border-bottom: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tabs-segmented .tab.active{
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--segmented-shadow);
+}
+
+.tab-count{
+  min-width: 1.25rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabs-segmented .tab:not(.active) .tab-count{
+  background: var(--subtle-strong);
+  color: var(--muted);
+}
+
 .list{
-  padding-top: 6px;
+  padding: 0;
+}
+
+.list-card{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--input-bg);
+  overflow: hidden;
 }
 
 .todo-list{
@@ -154,10 +192,11 @@ body{
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: start;
-  gap: 10px;
-  padding: 10px 2px;
-  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--subtle);
   user-select: none;
+  transition: background 0.12s ease;
 }
 
 .todo-item:last-child{
@@ -165,7 +204,7 @@ body{
 }
 
 .todo-item:hover{
-  background: rgba(17, 24, 39, 0.02);
+  background: var(--hover-row);
 }
 
 .todo-item:active{
@@ -183,8 +222,8 @@ body{
   height: 18px;
   margin: 2px 0 0;
   border-radius: 999px;
-  border: 1.4px solid rgba(17, 24, 39, 0.28);
-  background: #fff;
+  border: 1.4px solid var(--border-strong);
+  background: var(--input-bg);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -212,11 +251,18 @@ body{
 }
 
 .drag-handle{
-  color: rgba(107, 114, 128, 0.55);
+  color: rgba(107, 114, 128, 0.45);
   font-size: 14px;
   line-height: 1.2;
   cursor: grab;
   padding-top: 1px;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.todo-item:hover .drag-handle,
+.todo-item:focus-within .drag-handle{
+  opacity: 1;
 }
 
 .todo-text{
@@ -280,8 +326,8 @@ body{
 .edit-input{
   width: 100%;
   min-width: 0;
-  border: 1px solid rgba(37, 99, 235, 0.25);
-  background: #fff;
+  border: 1px solid var(--focus-border);
+  background: var(--input-bg);
   color: var(--text);
   padding: 8px 10px;
   border-radius: 10px;
@@ -289,15 +335,17 @@ body{
   font-size: 14px;
   font-weight: 450;
   font-family: inherit;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+  box-shadow: 0 0 0 3px var(--focus-glow);
 }
 
 .empty-state{
   display: grid;
   place-items: center;
   text-align: center;
-  padding: 22px 10px;
+  padding: 28px 18px;
   color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .empty-state strong{
@@ -314,12 +362,12 @@ body{
   gap: 14px;
   align-items: center;
   flex-wrap: wrap;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+  margin: 0;
+  padding-top: 4px;
 }
 
 .footer-summary{
+  margin: 0;
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 500;
@@ -366,28 +414,12 @@ body{
   color: rgba(29, 78, 216, 0.98);
   background: rgba(37, 99, 235, 0.09);
 }
-
-:where(button, input, .tab, .check-box):focus-visible{
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-}
-
-.sr-only{
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0,0,0,0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-
 @media (max-width: 560px){
   body{ padding: 24px 14px; }
   .app{ padding: 18px; }
   .input-group{ grid-template-columns: 1fr; }
   #add-btn{ width: 100%; padding: 10px 12px; }
   .tabs{ gap: 12px; }
+  .drag-handle{ opacity: 1; }
+  .todo-item{ padding: 12px; }
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paint</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/paint.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="paint-page">
+  <main class="app paint-page-app">
+    <header class="standalone-chrome">
+      <p class="paint-page-back"><a href="index.html">← Voltar ao app</a></p>
+      <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false">
+        <span class="theme-toggle__icons" aria-hidden="true">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/>
+          </svg>
+        </span>
+        <span class="theme-toggle__thumb" aria-hidden="true"></span>
+      </button>
+    </header>
+    <section id="panel-paint" class="app-panel">
+      <div class="paint-wrap">
+        <div class="paint-toolbar">
+          <div class="paint-toolbar-row">
+            <div class="paint-group paint-group--tools" role="group" aria-label="Ferramentas">
+              <button type="button" class="paint-tool paint-action active" data-tool="pencil" aria-pressed="true" title="Lápis (L)">Lápis</button>
+              <button type="button" class="paint-tool paint-action" data-tool="pen" aria-pressed="false" title="Caneta (P)">Caneta</button>
+              <button type="button" class="paint-tool paint-action" data-tool="eraser" aria-pressed="false" title="Borracha (B)">Borracha</button>
+            </div>
+            <div class="paint-group paint-group--actions">
+              <button type="button" class="paint-action" id="undo" disabled title="Desfazer (⌘Z)">Desfazer</button>
+              <button type="button" class="paint-action" id="redo" disabled title="Refazer (⌘⇧Z)">Refazer</button>
+              <button type="button" class="paint-action" id="paint-export">Salvar PNG</button>
+              <button type="button" class="paint-action" id="clear">Limpar tudo</button>
+            </div>
+          </div>
+          <div class="paint-toolbar-row paint-toolbar-row--secondary">
+            <section class="paint-group" id="paint-color-group" aria-label="Cores">
+              <button type="button" class="paint-swatch active" data-color="#000000" style="background:#000000" title="Preto" aria-pressed="true"></button>
+              <button type="button" class="paint-swatch" data-color="#e53935" style="background:#e53935" title="Vermelho" aria-pressed="false"></button>
+              <button type="button" class="paint-swatch" data-color="#1e88e5" style="background:#1e88e5" title="Azul" aria-pressed="false"></button>
+              <button type="button" class="paint-swatch" data-color="#43a047" style="background:#43a047" title="Verde" aria-pressed="false"></button>
+              <label class="paint-color-picker-label">
+                <span class="sr-only">Cor personalizada</span>
+                <input type="color" id="paint-color-picker" value="#000000" title="Cor personalizada">
+              </label>
+            </section>
+            <div class="paint-group" id="pencil-size-group" hidden>
+              <label for="pencil-size">Espessura do lápis</label>
+              <input type="range" id="pencil-size" min="1" max="8" value="2">
+              <span id="pencil-size-value">2</span>
+            </div>
+            <div class="paint-group" id="pen-size-group" hidden>
+              <label for="size">Ponta da caneta</label>
+              <input type="range" id="size" min="1" max="40" value="8">
+              <span id="size-value">8</span>
+            </div>
+            <div class="paint-group" id="eraser-size-group" hidden>
+              <label for="eraser-size">Tamanho da borracha</label>
+              <input type="range" id="eraser-size" min="1" max="80" value="16">
+              <span id="eraser-size-value">16</span>
+            </div>
+          </div>
+        </div>
+        <div class="paint-canvas-area">
+          <canvas id="paint-canvas" width="1000" height="750"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/paint.js"></script>
+</body>
+</html>
