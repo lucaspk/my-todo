@@ -1,11 +1,11 @@
 'use strict';
 
-/** Navegação principal (Todo / Paint / Timer / Wake) no index — sincronizada com `location.hash`. */
+/** Navegação principal (Todo / Paint / Timer / Wake / LaTeX) no index — sincronizada com `location.hash`. */
 (() => {
   const tabs = document.querySelectorAll('.app-tab');
   if (!tabs.length) return;
 
-  const VALID_PANELS = new Set(['todo', 'paint', 'timer', 'wake']);
+  const VALID_PANELS = new Set(['todo', 'paint', 'timer', 'wake', 'latex']);
   const DEFAULT_PANEL = 'todo';
 
   const panels = {
@@ -13,6 +13,7 @@
     paint: document.getElementById('panel-paint'),
     timer: document.getElementById('panel-timer'),
     wake: document.getElementById('panel-wake'),
+    latex: document.getElementById('panel-latex'),
   };
 
   let applyingHash = false;
@@ -24,6 +25,7 @@
     if (raw === 'paint') return { panel: 'paint', todoSub: 'today' };
     if (raw === 'timer') return { panel: 'timer', todoSub: 'today' };
     if (raw === 'wake') return { panel: 'wake', todoSub: 'today' };
+    if (raw === 'latex') return { panel: 'latex', todoSub: 'today' };
 
     if (raw === 'todo' || raw === 'todo-hoje' || raw === 'todo/today') {
       return { panel: 'todo', todoSub: 'today' };
@@ -40,6 +42,7 @@
     if (panel === 'paint') return '#paint';
     if (panel === 'timer') return '#timer';
     if (panel === 'wake') return '#wake';
+    if (panel === 'latex') return '#latex';
     if (panel === 'todo' && todoSub === 'all') return '#todo-all';
     return '#todo';
   }
@@ -66,7 +69,9 @@
       if (el) el.hidden = key !== name;
     });
 
-    document.body.classList.toggle('app-view-paint', name === 'paint');
+    if (name === 'latex' && typeof window.latexApp?.refreshPreviewIfVisible === 'function') {
+      window.latexApp.refreshPreviewIfVisible();
+    }
 
     if (name === 'todo' && typeof window.switchTab === 'function') {
       window.switchTab(todoSub, { fromHash: true });

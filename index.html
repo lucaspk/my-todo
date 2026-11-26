@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="css/paint.css">
   <link rel="stylesheet" href="css/timer.css">
   <link rel="stylesheet" href="css/wake.css">
+  <link rel="stylesheet" href="css/latex.css">
   <script src="js/theme.js"></script>
 </head>
-<body>
+<body class="app-shell">
   <main class="app">
     <header class="app-chrome">
       <nav class="app-tabs" role="tablist" aria-label="Seções do app">
@@ -19,6 +20,7 @@
         <button type="button" class="app-tab" id="app-tab-paint" data-panel="paint" role="tab" aria-selected="false" aria-controls="panel-paint">Paint</button>
         <button type="button" class="app-tab" id="app-tab-timer" data-panel="timer" role="tab" aria-selected="false" aria-controls="panel-timer">Timer</button>
         <button type="button" class="app-tab" id="app-tab-wake" data-panel="wake" role="tab" aria-selected="false" aria-controls="panel-wake">Wake</button>
+        <button type="button" class="app-tab" id="app-tab-latex" data-panel="latex" role="tab" aria-selected="false" aria-controls="panel-latex">LaTeX</button>
       </nav>
       <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false">
         <span class="theme-toggle__icons" aria-hidden="true">
@@ -155,6 +157,97 @@
       </div>
     </section>
 
+    <section id="panel-latex" class="app-panel latex-panel" role="tabpanel" aria-labelledby="app-tab-latex" hidden>
+      <header class="latex-top">
+        <div class="latex-title-block">
+          <h2 class="latex-doc-title" id="latex-doc-title">Documento</h2>
+          <p class="latex-doc-meta" id="latex-doc-meta">Autosave no navegador</p>
+        </div>
+        <span class="latex-status-pill is-ok" id="latex-save-status" aria-live="polite">Salvo</span>
+      </header>
+
+      <div class="latex-doc-tabs-wrap">
+        <nav class="latex-doc-tabs" id="latex-doc-tabs" role="tablist" aria-label="Páginas LaTeX"></nav>
+        <button type="button" class="latex-doc-tab-add" id="latex-doc-tab-add" title="Nova página">+ Nova</button>
+      </div>
+
+      <div class="latex-toolbar">
+        <div class="latex-toolbar-group">
+          <button type="button" class="latex-action" id="latex-btn-rename">Renomear</button>
+          <button type="button" class="latex-action latex-action--danger" id="latex-btn-delete">Excluir página</button>
+        </div>
+        <span class="latex-toolbar-divider" aria-hidden="true"></span>
+        <div class="latex-toolbar-group">
+          <div class="latex-layout-toggle" role="group" aria-label="Layout do editor">
+            <button type="button" class="latex-action latex-action--icon active" id="latex-layout-split" data-layout="split" aria-pressed="true">Dividido</button>
+            <button type="button" class="latex-action latex-action--icon" id="latex-layout-source" data-layout="source" aria-pressed="false">Fonte</button>
+            <button type="button" class="latex-action latex-action--icon" id="latex-layout-preview" data-layout="preview" aria-pressed="false">Prévia</button>
+          </div>
+        </div>
+        <span class="latex-toolbar-divider" aria-hidden="true"></span>
+        <div class="latex-toolbar-group">
+          <button type="button" class="latex-action" id="latex-btn-save" title="Salvar agora no navegador">
+            <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Salvar
+          </button>
+          <button type="button" class="latex-action" id="latex-btn-export-tex" title="Exportar arquivo .tex">
+            <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            .tex
+          </button>
+          <button type="button" class="latex-action latex-action--primary" id="latex-btn-export-pdf" title="Exportar PDF">
+            <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h4"/></svg>
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="latex-workspace" id="latex-workspace" data-layout="split">
+        <div class="latex-pane latex-pane--source">
+          <div class="latex-pane-head">
+            <div class="latex-pane-head-main">
+              <span class="latex-pane-label">Fonte</span>
+              <span class="latex-pane-hint" id="latex-editor-stats">—</span>
+            </div>
+          </div>
+          <div class="latex-editor-wrap">
+            <pre class="latex-linenos" id="latex-linenos" aria-hidden="true">1</pre>
+            <textarea id="latex-editor" class="latex-editor" spellcheck="false" aria-label="Editor LaTeX"></textarea>
+          </div>
+        </div>
+        <div class="latex-pane latex-pane--preview">
+          <div class="latex-pane-head">
+            <div class="latex-pane-head-main">
+              <span class="latex-pane-label">Pré-visualização</span>
+              <span class="latex-pane-hint">Atualiza enquanto você digita</span>
+            </div>
+            <div class="latex-pane-actions">
+              <button type="button" class="latex-action latex-action--ghost" id="latex-btn-refresh" title="Forçar nova compilação">
+                <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Atualizar
+              </button>
+            </div>
+          </div>
+          <div class="latex-preview-outer">
+            <div id="latex-preview" class="latex-preview-scroll" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <dialog class="latex-rename-dialog" id="latex-rename-dialog" aria-labelledby="latex-rename-title">
+        <form class="latex-rename-form" method="dialog" id="latex-rename-form">
+          <h2 id="latex-rename-title">Renomear página</h2>
+          <input type="text" id="latex-rename-input" autocomplete="off" maxlength="80" required />
+          <div class="latex-rename-actions">
+            <button type="button" class="latex-action latex-action--ghost" id="latex-rename-cancel">Cancelar</button>
+            <button type="submit" class="latex-action latex-action--primary" id="latex-rename-save">
+              <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Salvar
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
     <section id="panel-wake" class="app-panel" role="tabpanel" aria-labelledby="app-tab-wake" hidden>
       <div class="wake-card">
         <div class="wake-face">
@@ -195,5 +288,6 @@
   <script src="js/paint.js"></script>
   <script src="js/timer.js"></script>
   <script src="js/wake.js"></script>
+  <script src="js/latex.js"></script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 # My Todo
 
-App estático com **Todo**, **Paint**, **Timer** e **Wake** em abas, tema claro/escuro e dados no `localStorage`.
+App estático com **Todo**, **Paint**, **Timer**, **Wake** e **LaTeX** em abas, tema claro/escuro e dados no `localStorage`.
 
 ## Estrutura
 
 ```
 my-todo/
-├── index.html          # app principal (Todo + Paint + Timer + Wake)
+├── index.html          # app principal (Todo + Paint + Timer + Wake + LaTeX)
 ├── paint.html          # Paint avulso
 ├── timer.html          # Timer avulso
 ├── wake.html           # Wake avulso
@@ -15,14 +15,16 @@ my-todo/
 │   ├── todo.css        # lista de tarefas
 │   ├── paint.css       # desenho
 │   ├── timer.css       # cronômetro
-│   └── wake.css        # manter tela ativa
+│   ├── wake.css        # manter tela ativa
+│   └── latex.css       # editor LaTeX
 └── js/
     ├── theme.js        # toggle claro/escuro (global)
     ├── shell.js        # abas do index
     ├── todo.js         # listas Hoje / Todas
     ├── paint.js        # canvas e ferramentas
     ├── timer.js        # temporizador
-    └── wake.js         # wake lock / sessão ativa
+    ├── wake.js         # wake lock / sessão ativa
+    └── latex.js        # editor LaTeX (várias páginas, export)
 ```
 
 ## Como rodar
@@ -38,6 +40,10 @@ Abra `index.html` no navegador (servidor local opcional).
 ## Wake
 
 Sessão para evitar que a tela apague: **Screen Wake Lock**, áudio silencioso e **Picture-in-Picture** opcionais. Abra `#wake` ou a aba Wake. Não move o mouse do sistema.
+
+## LaTeX
+
+Editor com **várias páginas** (abas internas estilo segmentado), salvamento automático em `localStorage` (`my-todo-latex`), renomear, excluir, exportar `.tex` bruto ou **PDF** via pré-visualização ([LaTeX.js](https://latex.js.org/) + impressão em canvas). Abra `#latex` ou a aba LaTeX. A compilação no navegador cobre um subconjunto do LaTeX (não é pdfLaTeX completo); use **Exportar .tex** para compilar offline se precisar.
 
 ## Tema
 
