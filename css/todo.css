@@ -1,8 +1,39 @@
-/* Todo */
+/* Todo — uma única coluna: tabs, progresso, input e itens com a mesma largura */
 .todo-panel{
+  min-height: 0;
+}
+
+.todo-stack{
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-md);
+  width: 100%;
+  margin: 0;
+}
+
+.todo-stack > *{
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.todo-stack .tabs-segmented{
+  margin: 0;
+  padding: 4px;
+}
+
+#panel-todo section,
+#panel-todo footer{
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.todo-list-section{
+  display: block;
 }
 
 .todo-progress{
@@ -16,6 +47,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
+  padding-inline: calc(var(--todo-rail-pad-x) + 1px);
 }
 
 .todo-progress-label{
@@ -54,8 +86,8 @@
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 10px;
-  padding: 10px 10px;
+  gap: var(--space-xs);
+  padding: 10px var(--todo-rail-pad-x);
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--input-bg);
@@ -171,40 +203,32 @@
   color: var(--muted);
 }
 
-.list{
-  padding: 0;
-}
-
-.list-card{
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--input-bg);
-  overflow: hidden;
-}
-
 .todo-list{
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
 }
 
 .todo-item{
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: start;
+  align-items: center;
   gap: 12px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--subtle);
+  padding: 10px var(--todo-rail-pad-x);
+  border: 1px solid var(--todo-item-border);
+  border-radius: 12px;
+  background: var(--todo-item-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   user-select: none;
-  transition: background 0.12s ease;
-}
-
-.todo-item:last-child{
-  border-bottom: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
 }
 
 .todo-item:hover{
-  background: var(--hover-row);
+  background: color-mix(in srgb, var(--elevated) 92%, var(--accent));
+  border-color: var(--border-strong);
 }
 
 .todo-item:active{
@@ -220,7 +244,7 @@
   appearance: none;
   width: 18px;
   height: 18px;
-  margin: 2px 0 0;
+  margin: 0;
   border-radius: 999px;
   border: 1.4px solid var(--border-strong);
   background: var(--input-bg);
@@ -246,7 +270,7 @@
 .todo-main{
   min-width: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
 }
 
@@ -339,13 +363,16 @@
 }
 
 .empty-state{
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 28px 18px;
+  display: block;
+  margin: 0;
+  padding: var(--space-sm) 12px;
+  text-align: left;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
 }
 
 .empty-state strong{
@@ -358,19 +385,12 @@
 
 .footer-row{
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px;
   align-items: center;
   flex-wrap: wrap;
   margin: 0;
   padding-top: 4px;
-}
-
-.footer-summary{
-  margin: 0;
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 500;
 }
 
 .footer-actions{
@@ -415,11 +435,21 @@
   background: rgba(37, 99, 235, 0.09);
 }
 @media (max-width: 560px){
-  body{ padding: 24px 14px; }
-  .app{ padding: 18px; }
-  .input-group{ grid-template-columns: 1fr; }
+  .input-group{
+    grid-template-columns: 1fr;
+    padding: var(--space-xs);
+    gap: var(--space-xs);
+  }
   #add-btn{ width: 100%; padding: 10px 12px; }
-  .tabs{ gap: 12px; }
+  .tabs-segmented .tab{ padding: 9px 10px; font-size: 13px; }
   .drag-handle{ opacity: 1; }
-  .todo-item{ padding: 12px; }
+  .todo-item{
+    padding: var(--space-sm) var(--space-sm);
+    gap: var(--space-sm);
+  }
+  .footer-row{
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
 }

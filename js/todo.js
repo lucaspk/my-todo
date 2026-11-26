@@ -11,7 +11,6 @@
   const statsSub = document.getElementById('stats-sub');
   const toolbarMeta = document.getElementById('toolbar-meta');
   const listTitle = document.getElementById('list-title');
-  const footerSummary = document.getElementById('footer-summary');
   const todoProgress = document.getElementById('todo-progress');
   const todoFooter = document.getElementById('todo-footer');
   const progressBar = panel.querySelector('.progress-bar');
@@ -226,14 +225,6 @@
     listTitle.textContent =
       currentTab === 'all' ? 'Lista de todas as tarefas' : 'Lista de hoje';
 
-    if (!total) {
-      footerSummary.textContent = '';
-    } else if (completed === 0) {
-      footerSummary.textContent = `${total} tarefa${total === 1 ? '' : 's'} nesta lista`;
-    } else {
-      footerSummary.textContent =
-        `${active} pendente${active === 1 ? '' : 's'} · ${completed} concluída${completed === 1 ? '' : 's'}`;
-    }
   }
 
   function renderEmptyState() {
@@ -279,7 +270,7 @@
     const clearBtn = document.getElementById('clear-completed-btn');
     const hasCompleted = list.some(t => t.done);
     if (clearBtn) clearBtn.hidden = !hasCompleted;
-    if (todoFooter) todoFooter.hidden = list.length === 0 && !hasCompleted;
+    if (todoFooter) todoFooter.hidden = !hasCompleted;
 
     if (!list.length) {
       renderEmptyState();
@@ -305,7 +296,7 @@
           aria-label="${todo.done ? 'Marcar como pendente' : 'Marcar como concluída'}">
         <div class="todo-main">
           <div class="drag-handle" aria-hidden="true">⋮⋮</div>
-          <p class="todo-text" data-action="edit" data-id="${todo.id}">${escapeHtml(todo.text)}</p>
+          <span class="todo-text" data-action="edit" data-id="${todo.id}">${escapeHtml(todo.text)}</span>
         </div>
         <div class="todo-meta">
           ${moveBtn}

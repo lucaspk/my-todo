@@ -18,6 +18,7 @@
   };
 
   let applyingHash = false;
+  let activeAppPanel = DEFAULT_PANEL;
 
   function parseHash() {
     const raw = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
@@ -76,14 +77,21 @@
       window.latexApp.refreshPreviewIfVisible();
     }
 
-    if (name === 'notes' && typeof window.notesApp?.onPanelVisible === 'function') {
-      window.notesApp.onPanelVisible();
-    } else if (typeof window.notesApp?.onPanelHidden === 'function') {
-      window.notesApp.onPanelHidden();
-    }
-
     if (name === 'todo' && typeof window.switchTab === 'function') {
       window.switchTab(todoSub, { fromHash: true });
+    }
+
+    const prev = activeAppPanel;
+    activeAppPanel = name;
+
+    try {
+      if (name === 'notes' && typeof window.notesApp?.onPanelVisible === 'function') {
+        void window.notesApp.onPanelVisible();
+      } else if (prev === 'notes' && name !== 'notes' && typeof window.notesApp?.onPanelHidden === 'function') {
+        window.notesApp.onPanelHidden();
+      }
+    } catch (err) {
+      console.error(err);
     }
 
     if (updateHash && !applyingHash) {

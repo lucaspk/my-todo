@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Apps</title>
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/todo.css">
+  <link rel="stylesheet" href="css/todo.css?v=20251126">
   <link rel="stylesheet" href="css/paint.css">
   <link rel="stylesheet" href="css/timer.css">
   <link rel="stylesheet" href="css/wake.css">
@@ -38,6 +38,7 @@
     </header>
 
     <section id="panel-todo" class="app-panel todo-panel" role="tabpanel" aria-labelledby="app-tab-todo">
+      <div class="todo-stack">
       <nav class="tabs tabs-segmented" role="tablist" aria-label="Listas">
         <button type="button" class="tab active" id="tab-today" onclick="switchTab('today')" role="tab" aria-selected="true">
           Hoje <span class="tab-count" id="count-today" hidden></span>
@@ -66,18 +67,16 @@
         </div>
       </section>
 
-      <section class="list" aria-labelledby="list-title">
-        <div class="list-card">
-          <ul id="todo-list" class="todo-list"></ul>
-        </div>
+      <section class="todo-list-section" aria-labelledby="list-title">
+        <ul id="todo-list" class="todo-list"></ul>
       </section>
 
       <footer class="footer-row" id="todo-footer" hidden>
-        <p class="footer-summary" id="footer-summary"></p>
         <div class="footer-actions">
           <button type="button" class="clear-btn" id="clear-completed-btn" onclick="clearCompleted()" hidden>Excluir concluídas</button>
         </div>
       </footer>
+      </div>
     </section>
 
     <section id="panel-paint" class="app-panel" role="tabpanel" aria-labelledby="app-tab-paint" hidden>
@@ -322,7 +321,7 @@
     </section>
 
     <section id="panel-wake" class="app-panel" role="tabpanel" aria-labelledby="app-tab-wake" hidden>
-      <div class="wake-card">
+      <div class="wake-card focus-card">
         <div class="wake-face">
           <div id="wake-duration" aria-live="polite">00:00:00</div>
           <div id="wake-status">Pronto</div>
@@ -362,6 +361,6 @@
   <script src="js/timer.js"></script>
   <script src="js/wake.js"></script>
   <script src="js/latex.js"></script>
-  <script type="module" src="js/notes.js"></script>
+  <script src="js/notes.js"></script>
 </body>
 </html>

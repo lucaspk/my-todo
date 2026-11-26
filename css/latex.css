@@ -1,10 +1,7 @@
 /* LaTeX editor */
 .latex-panel{
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  gap: var(--panel-gap);
   min-height: 0;
-  width: 100%;
 }
 
 .latex-top{
@@ -12,7 +9,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: var(--space-xs) var(--space-md);
 }
 
 .latex-title-block{
@@ -156,10 +153,10 @@
 .latex-toolbar{
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 10px;
+  gap: var(--space-xs) var(--space-sm);
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
+  padding: var(--space-sm) clamp(10px, 2vw, 16px);
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--paint-toolbar-bg);
@@ -269,7 +266,7 @@
 .latex-workspace{
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-sm);
   width: 100%;
   min-height: min(70vh, 720px);
 }
@@ -298,6 +295,35 @@
 
   .latex-workspace[data-layout="split"] .latex-pane--preview{
     min-height: 320px;
+  }
+}
+
+@media (max-width: 520px){
+  .latex-top{
+    align-items: flex-start;
+  }
+
+  .latex-doc-tabs-wrap{
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .latex-doc-tab-add{
+    width: 100%;
+    justify-content: center;
+  }
+
+  .latex-toolbar-divider{
+    display: none;
+  }
+
+  .latex-toolbar{
+    justify-content: flex-start;
+  }
+
+  .latex-toolbar-group{
+    width: 100%;
+    justify-content: flex-start;
   }
 }
 

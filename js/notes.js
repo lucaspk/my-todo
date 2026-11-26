@@ -1,27 +1,84 @@
 'use strict';
 
-import {
-  createToggleExtensions,
-  insertToggleTemplate,
-} from './notes-tiptap-extensions.mjs';
+function createToggleExtensions(Node, mergeAttributes) {
+  const ToggleTitle = Node.create({
+    name: 'toggleTitle',
+    content: 'inline*',
+    defining: true,
+    parseHTML() {
+      return [{ tag: 'summary' }];
+    },
+    renderHTML() {
+      return ['summary', { class: 'notes-toggle-summary' }, 0];
+    },
+  });
 
-const NOTES_IMPORTS = import('https://esm.sh/@tiptap/core@2.10.3').then(async (core) => {
-  const [starter, markdownMod, placeholderMod] = await Promise.all([
-    import('https://esm.sh/@tiptap/starter-kit@2.10.3'),
-    import('https://esm.sh/tiptap-markdown@0.8.10'),
-    import('https://esm.sh/@tiptap/extension-placeholder@2.10.3'),
-  ]);
-  const toggleExtensions = createToggleExtensions(core.Node, core.mergeAttributes);
+  const ToggleContent = Node.create({
+    name: 'toggleContent',
+    content: 'block+',
+    parseHTML() {
+      return [
+        { tag: 'div[data-toggle-body]' },
+        { tag: 'div.notes-toggle-body' },
+      ];
+    },
+    renderHTML() {
+      return ['div', { 'data-toggle-body': '', class: 'notes-toggle-body' }, 0];
+    },
+  });
+
+  const Toggle = Node.create({
+    name: 'toggle',
+    group: 'block',
+    content: 'toggleTitle toggleContent',
+    defining: true,
+    isolating: true,
+    addAttributes() {
+      return {
+        open: {
+          default: true,
+          parseHTML: (el) => el.hasAttribute('open'),
+          renderHTML: (attrs) => (attrs.open ? { open: 'open' } : {}),
+        },
+      };
+    },
+    parseHTML() {
+      return [
+        { tag: 'details[data-toggle]' },
+        { tag: 'details.notes-toggle' },
+      ];
+    },
+    renderHTML({ HTMLAttributes }) {
+      return [
+        'details',
+        mergeAttributes(HTMLAttributes, {
+          class: 'notes-toggle notes-toggle-node',
+          'data-toggle': '',
+        }),
+        0,
+      ];
+    },
+  });
+
+  return [Toggle, ToggleTitle, ToggleContent];
+}
+
+function insertToggleTemplate() {
   return {
-    Editor: core.Editor,
-    Node: core.Node,
-    mergeAttributes: core.mergeAttributes,
-    StarterKit: starter.default,
-    Markdown: markdownMod.Markdown,
-    Placeholder: placeholderMod.default,
-    toggleExtensions,
+    type: 'toggle',
+    attrs: { open: true },
+    content: [
+      {
+        type: 'toggleTitle',
+        content: [{ type: 'text', text: 'Título dobrável' }],
+      },
+      {
+        type: 'toggleContent',
+        content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Conteúdo aqui…' }] }],
+      },
+    ],
   };
-});
+}
 
 (() => {
   const panel = document.getElementById('panel-notes');
@@ -213,16 +270,35 @@ print("olá")
   }
 
   function destroyMdEditor() {
-    if (mdEditor) {
-      mdEditor.destroy();
+    try {
+      if (mdEditor) {
+        mdEditor.destroy();
+        mdEditor = null;
+      }
+    } catch (err) {
+      console.error(err);
       mdEditor = null;
     }
-    els.mdMount.replaceChildren();
+    if (els.mdMount) els.mdMount.replaceChildren();
   }
 
   async function ensureTiptap() {
     if (tiptapLib) return tiptapLib;
-    tiptapLib = await NOTES_IMPORTS;
+    tiptapLib = import('https://esm.sh/@tiptap/core@2.10.3').then(async (core) => {
+      const [starter, markdownMod, placeholderMod] = await Promise.all([
+        import('https://esm.sh/@tiptap/starter-kit@2.10.3'),
+        import('https://esm.sh/tiptap-markdown@0.8.10'),
+        import('https://esm.sh/@tiptap/extension-placeholder@2.10.3'),
+      ]);
+      const toggleExtensions = createToggleExtensions(core.Node, core.mergeAttributes);
+      return {
+        Editor: core.Editor,
+        StarterKit: starter.default,
+        Markdown: markdownMod.Markdown,
+        Placeholder: placeholderMod.default,
+        toggleExtensions,
+      };
+    });
     return tiptapLib;
   }
 
@@ -610,7 +686,11 @@ print("olá")
       }
     },
     onPanelHidden() {
-      destroyMdEditor();
+      try {
+        destroyMdEditor();
+      } catch (err) {
+        console.error(err);
+      }
     },
   };
 })();

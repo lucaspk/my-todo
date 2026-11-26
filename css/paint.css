@@ -2,14 +2,14 @@
 .paint-wrap{
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--panel-gap);
 }
 
 .paint-toolbar{
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: var(--space-sm);
+  padding: var(--space-sm) clamp(10px, 2vw, 16px);
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--paint-toolbar-bg);
@@ -18,13 +18,13 @@
 .paint-toolbar-row{
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-sm);
 }
 
 .paint-toolbar-row--secondary{
-  padding-top: 10px;
+  padding-top: var(--space-xs);
   border-top: 1px solid var(--subtle-strong);
 }
 
