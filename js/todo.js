@@ -108,7 +108,8 @@
     save();
   }
 
-  function switchTab(tab) {
+  function switchTab(tab, opts = {}) {
+    if (tab !== 'today' && tab !== 'all') tab = 'today';
     currentTab = tab;
     panel.querySelectorAll('.tab').forEach(el => {
       el.classList.remove('active');
@@ -116,9 +117,15 @@
     });
 
     const activeTab = document.getElementById(`tab-${tab}`);
-    activeTab.classList.add('active');
-    activeTab.setAttribute('aria-selected', 'true');
+    if (activeTab) {
+      activeTab.classList.add('active');
+      activeTab.setAttribute('aria-selected', 'true');
+    }
     render();
+
+    if (!opts.fromHash && window.appNav) {
+      window.appNav.setFromTodoTab(tab);
+    }
   }
 
   function editTodo(id, el) {
@@ -345,6 +352,7 @@
     handleEnter,
     switchTab,
     clearCompleted,
+    getTodoSubTab: () => currentTab,
   });
 
   render();

@@ -1,9 +1,12 @@
 'use strict';
 
-/** Navegação principal (Todo / Paint / Timer) no index. */
+/** Navegação principal (Todo / Paint / Timer) no index — sincronizada com `location.hash`. */
 (() => {
   const tabs = document.querySelectorAll('.app-tab');
   if (!tabs.length) return;
+
+  const VALID_PANELS = new Set(['todo', 'paint', 'timer']);
+  const DEFAULT_PANEL = 'todo';
 
   const panels = {
     todo: document.getElementById('panel-todo'),
@@ -11,7 +14,45 @@
     timer: document.getElementById('panel-timer'),
   };
 
-  function switchAppPanel(name) {
+  let applyingHash = false;
+
+  function parseHash() {
+    const raw = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
+    if (!raw) return { panel: DEFAULT_PANEL, todoSub: 'today' };
+
+    if (raw === 'paint') return { panel: 'paint', todoSub: 'today' };
+    if (raw === 'timer') return { panel: 'timer', todoSub: 'today' };
+
+    if (raw === 'todo' || raw === 'todo-hoje' || raw === 'todo/today') {
+      return { panel: 'todo', todoSub: 'today' };
+    }
+    if (raw === 'todo-all' || raw === 'todo-todas' || raw === 'todo/all' || raw === 'todo/todas') {
+      return { panel: 'todo', todoSub: 'all' };
+    }
+
+    if (VALID_PANELS.has(raw)) return { panel: raw, todoSub: 'today' };
+    return { panel: DEFAULT_PANEL, todoSub: 'today' };
+  }
+
+  function formatHash(panel, todoSub = 'today') {
+    if (panel === 'paint') return '#paint';
+    if (panel === 'timer') return '#timer';
+    if (panel === 'todo' && todoSub === 'all') return '#todo-all';
+    return '#todo';
+  }
+
+  function writeHash(panel, todoSub = 'today') {
+    const next = formatHash(panel, todoSub);
+    if (location.hash === next) return;
+    const path = location.pathname + location.search + next;
+    history.pushState({ appPanel: panel, todoSub }, '', path);
+  }
+
+  function switchAppPanel(name, options = {}) {
+    const updateHash = options.updateHash !== false;
+    let todoSub = options.todoSub ?? 'today';
+    if (!VALID_PANELS.has(name)) name = DEFAULT_PANEL;
+
     tabs.forEach(tab => {
       const active = tab.dataset.panel === name;
       tab.classList.toggle('active', active);
@@ -23,9 +64,41 @@
     });
 
     document.body.classList.toggle('app-view-paint', name === 'paint');
+
+    if (name === 'todo' && typeof window.switchTab === 'function') {
+      window.switchTab(todoSub, { fromHash: true });
+    }
+
+    if (updateHash && !applyingHash) {
+      writeHash(name, name === 'todo' ? todoSub : 'today');
+    }
+  }
+
+  function applyHash() {
+    applyingHash = true;
+    const { panel, todoSub } = parseHash();
+    switchAppPanel(panel, { updateHash: false, todoSub });
+    applyingHash = false;
   }
 
   tabs.forEach(tab => {
-    tab.addEventListener('click', () => switchAppPanel(tab.dataset.panel));
+    tab.addEventListener('click', () => {
+      const name = tab.dataset.panel;
+      const todoSub = name === 'todo' && typeof window.getTodoSubTab === 'function'
+        ? window.getTodoSubTab()
+        : 'today';
+      switchAppPanel(name, { todoSub });
+    });
   });
+
+  window.addEventListener('hashchange', applyHash);
+  window.addEventListener('popstate', applyHash);
+
+  window.appNav = {
+    setFromTodoTab(sub) {
+      switchAppPanel('todo', { todoSub: sub });
+    },
+  };
+
+  queueMicrotask(applyHash);
 })();
