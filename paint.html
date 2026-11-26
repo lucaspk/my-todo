@@ -32,6 +32,8 @@
               <button type="button" class="paint-tool paint-action active" data-tool="pencil" aria-pressed="true" title="Lápis (L)">Lápis</button>
               <button type="button" class="paint-tool paint-action" data-tool="pen" aria-pressed="false" title="Caneta (P)">Caneta</button>
               <button type="button" class="paint-tool paint-action" data-tool="eraser" aria-pressed="false" title="Borracha (B)">Borracha</button>
+              <button type="button" class="paint-tool paint-action" data-tool="hand" aria-pressed="false" title="Mover (M) — arrastar ou barra de rolagem">Mover</button>
+              <button type="button" class="paint-tool paint-action" data-tool="text" aria-pressed="false" title="Texto (T)">Texto</button>
             </div>
             <div class="paint-group paint-group--actions">
               <button type="button" class="paint-action" id="undo" disabled title="Desfazer (⌘Z)">Desfazer</button>
@@ -68,8 +70,11 @@
             </div>
           </div>
         </div>
-        <div class="paint-canvas-area">
-          <canvas id="paint-canvas" width="1000" height="750"></canvas>
+        <div class="paint-canvas-area" id="paint-canvas-area">
+          <div class="paint-world" id="paint-world">
+            <canvas id="paint-canvas" width="1000" height="750"></canvas>
+            <div class="paint-text-layer" id="paint-text-layer" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
     </section>

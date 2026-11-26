@@ -46,9 +46,9 @@ Preferência em `localStorage` (`my-todo-theme`). Na primeira visita segue o sis
     [] PLANNER ANUAL
     [] DIARIO DE GRATIDAO
         - nota daquele dia de 0..5 -> frase pq?
-    [] Adaptar todo para ser kanban -> todo, wip, done?
-    [] lista de compras - supermercado - múltiplas listas?
-    [] lista de desejos / wishlist
-    [] gerador de senhas
-    []
+    [] mapa mental -> ferramenta com export como png
 
+    [] Adaptar todo para ser kanban -> todo, wip, done?
+    [] gerador de senhas
+    [] lista de desejos / wishlist
+    [] lista de compras - supermercado - múltiplas listas?

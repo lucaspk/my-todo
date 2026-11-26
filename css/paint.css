@@ -81,7 +81,10 @@
 #panel-paint input[type="range"]:disabled{ opacity: 0.4; }
 #panel-paint #size-value,
 #panel-paint #pencil-size-value,
-#panel-paint #eraser-size-value{
+#panel-paint #eraser-size-value,
+.paint-page #size-value,
+.paint-page #pencil-size-value,
+.paint-page #eraser-size-value{
   min-width: 28px;
   font-size: 14px;
 }
@@ -112,20 +115,73 @@
 }
 
 .paint-canvas-area{
+  position: relative;
   width: 100%;
   height: clamp(440px, 72vh, 980px);
   border: 1px solid var(--border);
   border-radius: 12px;
-  overflow: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
   background: var(--paint-board);
+  touch-action: pan-x pan-y;
+  cursor: crosshair;
+  scrollbar-width: thin;
+}
+
+.paint-canvas-area.paint-canvas-area--pan-ready{
+  cursor: grab;
+}
+
+.paint-canvas-area.paint-canvas-area--panning{
+  cursor: grabbing;
+}
+
+.paint-canvas-area.paint-canvas-area--text{
+  cursor: text;
+}
+
+.paint-canvas-area.paint-canvas-area--hand{
+  cursor: grab;
+}
+
+.paint-world{
+  position: relative;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.paint-text-layer{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.paint-text-layer .paint-text-editor{
+  position: absolute;
+  z-index: 2;
+  pointer-events: auto;
+  margin: 0;
+  padding: 4px 6px;
+  min-width: 160px;
+  width: 220px;
+  min-height: 2em;
+  border: 2px dashed #1e88e5;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #000000;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.35;
+  resize: both;
+  overflow: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 #paint-canvas{
-  width: 100%;
-  height: 100%;
   display: block;
   background: var(--paint-board);
-  cursor: crosshair;
   touch-action: none;
 }
 
