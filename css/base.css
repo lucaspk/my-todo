@@ -272,12 +272,14 @@ body.app-view-paint .app{
 .app-panel{ display: block; }
 
 body.paint-page,
-body.timer-page{
+body.timer-page,
+body.wake-page{
   padding: 12px 10px;
 }
 
 .paint-page-app,
-.timer-page-app{
+.timer-page-app,
+.wake-page-app{
   max-width: 720px;
 }
 

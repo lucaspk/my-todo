@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/todo.css">
   <link rel="stylesheet" href="css/paint.css">
   <link rel="stylesheet" href="css/timer.css">
+  <link rel="stylesheet" href="css/wake.css">
   <script src="js/theme.js"></script>
 </head>
 <body>
@@ -17,6 +18,7 @@
         <button type="button" class="app-tab active" id="app-tab-todo" data-panel="todo" role="tab" aria-selected="true" aria-controls="panel-todo">Todo</button>
         <button type="button" class="app-tab" id="app-tab-paint" data-panel="paint" role="tab" aria-selected="false" aria-controls="panel-paint">Paint</button>
         <button type="button" class="app-tab" id="app-tab-timer" data-panel="timer" role="tab" aria-selected="false" aria-controls="panel-timer">Timer</button>
+        <button type="button" class="app-tab" id="app-tab-wake" data-panel="wake" role="tab" aria-selected="false" aria-controls="panel-wake">Wake</button>
       </nav>
       <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false">
         <span class="theme-toggle__icons" aria-hidden="true">
@@ -152,11 +154,46 @@
         </div>
       </div>
     </section>
+
+    <section id="panel-wake" class="app-panel" role="tabpanel" aria-labelledby="app-tab-wake" hidden>
+      <div class="wake-card">
+        <div class="wake-face">
+          <div id="wake-duration" aria-live="polite">00:00:00</div>
+          <div id="wake-status">Pronto</div>
+        </div>
+
+        <section class="wake-options">
+          <label>
+            <input type="checkbox" id="wake-background" checked>
+            Modo background (áudio + PiP compacto)
+          </label>
+          <label class="wake-schedule-row">
+            <input type="checkbox" id="wake-scheduler">
+            Parar às
+            <input type="time" id="wake-stop-at" disabled aria-label="Horário para parar automaticamente">
+          </label>
+        </section>
+
+        <p class="wake-note">
+          Segura a <strong>tela</strong> via Wake Lock (não o sono completo do Mac/PC). Precisa de
+          <strong>localhost</strong> ou <strong>HTTPS</strong> — abrir o arquivo direto (<code>file://</code>) não ativa as APIs.
+          Não move o cursor do sistema.
+        </p>
+        <p class="wake-hint" id="wake-hint" aria-live="polite"></p>
+
+        <div class="wake-controls">
+          <button type="button" id="wake-toggle" class="wake-primary">Iniciar</button>
+        </div>
+
+        <video id="wake-pip-video" class="wake-hidden-media" muted playsinline></video>
+      </div>
+    </section>
   </main>
 
   <script src="js/shell.js"></script>
   <script src="js/todo.js"></script>
   <script src="js/paint.js"></script>
   <script src="js/timer.js"></script>
+  <script src="js/wake.js"></script>
 </body>
 </html>

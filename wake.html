@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wake</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/wake.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="wake-page">
+  <main class="app wake-page-app">
+    <header class="standalone-chrome">
+      <p class="paint-page-back"><a href="index.html#wake">← Voltar ao app</a></p>
+      <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false">
+        <span class="theme-toggle__icons" aria-hidden="true">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/>
+          </svg>
+        </span>
+        <span class="theme-toggle__thumb" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <section id="panel-wake" class="app-panel">
+      <div class="wake-card">
+        <div class="wake-face">
+          <div id="wake-duration" aria-live="polite">00:00:00</div>
+          <div id="wake-status">Pronto</div>
+        </div>
+
+        <section class="wake-options">
+          <label>
+            <input type="checkbox" id="wake-background" checked>
+            Modo background (áudio + PiP compacto)
+          </label>
+          <label class="wake-schedule-row">
+            <input type="checkbox" id="wake-scheduler">
+            Parar às
+            <input type="time" id="wake-stop-at" disabled aria-label="Horário para parar automaticamente">
+          </label>
+        </section>
+
+        <p class="wake-note">
+          Segura a <strong>tela</strong> via Wake Lock (não o sono completo do Mac/PC). Precisa de
+          <strong>localhost</strong> ou <strong>HTTPS</strong> — abrir o arquivo direto (<code>file://</code>) não ativa as APIs.
+          Não move o cursor do sistema.
+        </p>
+        <p class="wake-hint" id="wake-hint" aria-live="polite"></p>
+
+        <div class="wake-controls">
+          <button type="button" id="wake-toggle" class="wake-primary">Iniciar</button>
+        </div>
+
+        <video id="wake-pip-video" class="wake-hidden-media" muted playsinline></video>
+      </div>
+    </section>
+  </main>
+  <script src="js/wake.js"></script>
+</body>
+</html>

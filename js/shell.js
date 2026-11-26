@@ -1,17 +1,18 @@
 'use strict';
 
-/** Navegação principal (Todo / Paint / Timer) no index — sincronizada com `location.hash`. */
+/** Navegação principal (Todo / Paint / Timer / Wake) no index — sincronizada com `location.hash`. */
 (() => {
   const tabs = document.querySelectorAll('.app-tab');
   if (!tabs.length) return;
 
-  const VALID_PANELS = new Set(['todo', 'paint', 'timer']);
+  const VALID_PANELS = new Set(['todo', 'paint', 'timer', 'wake']);
   const DEFAULT_PANEL = 'todo';
 
   const panels = {
     todo: document.getElementById('panel-todo'),
     paint: document.getElementById('panel-paint'),
     timer: document.getElementById('panel-timer'),
+    wake: document.getElementById('panel-wake'),
   };
 
   let applyingHash = false;
@@ -22,6 +23,7 @@
 
     if (raw === 'paint') return { panel: 'paint', todoSub: 'today' };
     if (raw === 'timer') return { panel: 'timer', todoSub: 'today' };
+    if (raw === 'wake') return { panel: 'wake', todoSub: 'today' };
 
     if (raw === 'todo' || raw === 'todo-hoje' || raw === 'todo/today') {
       return { panel: 'todo', todoSub: 'today' };
@@ -37,6 +39,7 @@
   function formatHash(panel, todoSub = 'today') {
     if (panel === 'paint') return '#paint';
     if (panel === 'timer') return '#timer';
+    if (panel === 'wake') return '#wake';
     if (panel === 'todo' && todoSub === 'all') return '#todo-all';
     return '#todo';
   }
