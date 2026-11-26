@@ -1,6 +1,6 @@
 # My Todo
 
-App estático com **Todo**, **Paint**, **Timer**, **Wake** e **LaTeX** em abas, tema claro/escuro e dados no `localStorage`.
+App estático com **Todo**, **Paint**, **Timer**, **Wake**, **LaTeX** e **Notas** em abas, tema claro/escuro e dados no `localStorage`.
 
 ## Estrutura
 
@@ -16,7 +16,8 @@ my-todo/
 │   ├── paint.css       # desenho
 │   ├── timer.css       # cronômetro
 │   ├── wake.css        # manter tela ativa
-│   └── latex.css       # editor LaTeX
+│   ├── latex.css       # editor LaTeX
+│   └── notes.css       # notas Markdown / texto
 └── js/
     ├── theme.js        # toggle claro/escuro (global)
     ├── shell.js        # abas do index
@@ -24,7 +25,8 @@ my-todo/
     ├── paint.js        # canvas e ferramentas
     ├── timer.js        # temporizador
     ├── wake.js         # wake lock / sessão ativa
-    └── latex.js        # editor LaTeX (várias páginas, export)
+    ├── latex.js        # editor LaTeX (várias páginas, export)
+    └── notes.js        # notas Markdown (Tiptap) + texto
 ```
 
 ## Como rodar
@@ -40,6 +42,10 @@ Abra `index.html` no navegador (servidor local opcional).
 ## Wake
 
 Sessão para evitar que a tela apague: **Screen Wake Lock**, áudio silencioso e **Picture-in-Picture** opcionais. Abra `#wake` ou a aba Wake. Não move o mouse do sistema.
+
+## Notas
+
+Editor com **várias notas**, autosave (`my-todo-notes`), **Markdown** com formatação inline (estilo Notion, via Tiptap) ou **texto puro**. Alterne por nota, exporte `.md`/`.txt` ou **PDF**. Abra `#notes`.
 
 ## LaTeX
 

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/timer.css">
   <link rel="stylesheet" href="css/wake.css">
   <link rel="stylesheet" href="css/latex.css">
+  <link rel="stylesheet" href="css/notes.css">
   <script src="js/theme.js"></script>
 </head>
 <body class="app-shell">
@@ -21,6 +22,7 @@
         <button type="button" class="app-tab" id="app-tab-timer" data-panel="timer" role="tab" aria-selected="false" aria-controls="panel-timer">Timer</button>
         <button type="button" class="app-tab" id="app-tab-wake" data-panel="wake" role="tab" aria-selected="false" aria-controls="panel-wake">Wake</button>
         <button type="button" class="app-tab" id="app-tab-latex" data-panel="latex" role="tab" aria-selected="false" aria-controls="panel-latex">LaTeX</button>
+        <button type="button" class="app-tab" id="app-tab-notes" data-panel="notes" role="tab" aria-selected="false" aria-controls="panel-notes">Notas</button>
       </nav>
       <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false">
         <span class="theme-toggle__icons" aria-hidden="true">
@@ -248,6 +250,77 @@
       </dialog>
     </section>
 
+    <section id="panel-notes" class="app-panel notes-panel" role="tabpanel" aria-labelledby="app-tab-notes" hidden>
+      <header class="latex-top">
+        <div class="latex-title-block">
+          <h2 class="latex-doc-title" id="notes-doc-title">Nota</h2>
+          <p class="latex-doc-meta" id="notes-doc-meta">Autosave no navegador</p>
+        </div>
+        <span class="latex-status-pill is-ok" id="notes-save-status" aria-live="polite">Salvo</span>
+      </header>
+
+      <div class="latex-doc-tabs-wrap">
+        <nav class="latex-doc-tabs" id="notes-doc-tabs" role="tablist" aria-label="Notas"></nav>
+        <button type="button" class="latex-doc-tab-add" id="notes-doc-tab-add" title="Nova nota">+ Nova</button>
+      </div>
+
+      <div class="latex-toolbar">
+        <div class="latex-toolbar-group">
+          <button type="button" class="latex-action" id="notes-btn-rename">Renomear</button>
+          <button type="button" class="latex-action latex-action--danger" id="notes-btn-delete">Excluir</button>
+        </div>
+        <span class="latex-toolbar-divider" aria-hidden="true"></span>
+        <div class="latex-toolbar-group notes-mode-toggle" role="group" aria-label="Tipo de editor">
+          <div class="latex-layout-toggle">
+            <button type="button" class="latex-action latex-action--icon active" id="notes-mode-md" data-mode="markdown" aria-pressed="true">Markdown</button>
+            <button type="button" class="latex-action latex-action--icon" id="notes-mode-txt" data-mode="text" aria-pressed="false">Texto</button>
+          </div>
+        </div>
+        <span class="latex-toolbar-divider" aria-hidden="true"></span>
+        <div class="latex-toolbar-group">
+          <button type="button" class="latex-action" id="notes-btn-save" title="Salvar no navegador">
+            <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Salvar
+          </button>
+          <button type="button" class="latex-action" id="notes-btn-export" title="Salvar arquivo">
+            <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            <span id="notes-export-ext">.md</span>
+          </button>
+          <button type="button" class="latex-action latex-action--primary" id="notes-btn-export-pdf" title="Exportar PDF">
+            <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h4"/></svg>
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="notes-surface">
+        <div class="notes-md-host" id="notes-md-host">
+          <div class="notes-md-format" id="notes-md-format" role="toolbar" aria-label="Formatação Markdown">
+            <button type="button" class="latex-action latex-action--ghost" id="notes-fmt-h2" title="Título (##)">Título</button>
+            <button type="button" class="latex-action latex-action--ghost" id="notes-fmt-bullet" title="Lista com marcadores">Lista</button>
+            <button type="button" class="latex-action latex-action--ghost" id="notes-fmt-toggle" title="Bloco dobrável">Dobrável</button>
+            <button type="button" class="latex-action latex-action--ghost" id="notes-fmt-code" title="Bloco de código (```)">Código</button>
+          </div>
+          <div id="notes-md-editor"></div>
+        </div>
+        <textarea id="notes-txt-editor" class="notes-txt" spellcheck="true" aria-label="Editor de texto" hidden></textarea>
+      </div>
+
+      <dialog class="latex-rename-dialog" id="notes-rename-dialog" aria-labelledby="notes-rename-title">
+        <form class="latex-rename-form" method="dialog" id="notes-rename-form">
+          <h2 id="notes-rename-title">Renomear nota</h2>
+          <input type="text" id="notes-rename-input" autocomplete="off" maxlength="80" required />
+          <div class="latex-rename-actions">
+            <button type="button" class="latex-action latex-action--ghost" id="notes-rename-cancel">Cancelar</button>
+            <button type="submit" class="latex-action latex-action--primary">
+              <svg class="latex-action__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Salvar
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
     <section id="panel-wake" class="app-panel" role="tabpanel" aria-labelledby="app-tab-wake" hidden>
       <div class="wake-card">
         <div class="wake-face">
@@ -289,5 +362,6 @@
   <script src="js/timer.js"></script>
   <script src="js/wake.js"></script>
   <script src="js/latex.js"></script>
+  <script type="module" src="js/notes.js"></script>
 </body>
 </html>

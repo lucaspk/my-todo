@@ -1,11 +1,11 @@
 'use strict';
 
-/** Navegação principal (Todo / Paint / Timer / Wake / LaTeX) no index — sincronizada com `location.hash`. */
+/** Navegação principal (Todo / Paint / Timer / Wake / LaTeX / Notas) no index — sincronizada com `location.hash`. */
 (() => {
   const tabs = document.querySelectorAll('.app-tab');
   if (!tabs.length) return;
 
-  const VALID_PANELS = new Set(['todo', 'paint', 'timer', 'wake', 'latex']);
+  const VALID_PANELS = new Set(['todo', 'paint', 'timer', 'wake', 'latex', 'notes']);
   const DEFAULT_PANEL = 'todo';
 
   const panels = {
@@ -14,6 +14,7 @@
     timer: document.getElementById('panel-timer'),
     wake: document.getElementById('panel-wake'),
     latex: document.getElementById('panel-latex'),
+    notes: document.getElementById('panel-notes'),
   };
 
   let applyingHash = false;
@@ -26,6 +27,7 @@
     if (raw === 'timer') return { panel: 'timer', todoSub: 'today' };
     if (raw === 'wake') return { panel: 'wake', todoSub: 'today' };
     if (raw === 'latex') return { panel: 'latex', todoSub: 'today' };
+    if (raw === 'notes' || raw === 'notas') return { panel: 'notes', todoSub: 'today' };
 
     if (raw === 'todo' || raw === 'todo-hoje' || raw === 'todo/today') {
       return { panel: 'todo', todoSub: 'today' };
@@ -43,6 +45,7 @@
     if (panel === 'timer') return '#timer';
     if (panel === 'wake') return '#wake';
     if (panel === 'latex') return '#latex';
+    if (panel === 'notes') return '#notes';
     if (panel === 'todo' && todoSub === 'all') return '#todo-all';
     return '#todo';
   }
@@ -71,6 +74,12 @@
 
     if (name === 'latex' && typeof window.latexApp?.refreshPreviewIfVisible === 'function') {
       window.latexApp.refreshPreviewIfVisible();
+    }
+
+    if (name === 'notes' && typeof window.notesApp?.onPanelVisible === 'function') {
+      window.notesApp.onPanelVisible();
+    } else if (typeof window.notesApp?.onPanelHidden === 'function') {
+      window.notesApp.onPanelHidden();
     }
 
     if (name === 'todo' && typeof window.switchTab === 'function') {
