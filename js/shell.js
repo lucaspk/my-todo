@@ -1,17 +1,18 @@
 'use strict';
 
-/** Navegação principal (Todo / Paint / Timer / Wake / LaTeX / Notas) no index — sincronizada com `location.hash`. */
+/** Navegação principal (Todo / Paint / Timer / Calc / Wake / LaTeX / Notas) no index — sincronizada com `location.hash`. */
 (() => {
   const tabs = document.querySelectorAll('.app-tab');
   if (!tabs.length) return;
 
-  const VALID_PANELS = new Set(['todo', 'paint', 'timer', 'wake', 'latex', 'notes']);
+  const VALID_PANELS = new Set(['todo', 'paint', 'timer', 'calculator', 'wake', 'latex', 'notes']);
   const DEFAULT_PANEL = 'todo';
 
   const panels = {
     todo: document.getElementById('panel-todo'),
     paint: document.getElementById('panel-paint'),
     timer: document.getElementById('panel-timer'),
+    calculator: document.getElementById('panel-calculator'),
     wake: document.getElementById('panel-wake'),
     latex: document.getElementById('panel-latex'),
     notes: document.getElementById('panel-notes'),
@@ -26,6 +27,7 @@
 
     if (raw === 'paint') return { panel: 'paint', todoSub: 'today' };
     if (raw === 'timer') return { panel: 'timer', todoSub: 'today' };
+    if (raw === 'calc' || raw === 'calculator') return { panel: 'calculator', todoSub: 'today' };
     if (raw === 'wake') return { panel: 'wake', todoSub: 'today' };
     if (raw === 'latex') return { panel: 'latex', todoSub: 'today' };
     if (raw === 'notes' || raw === 'notas') return { panel: 'notes', todoSub: 'today' };
@@ -44,6 +46,7 @@
   function formatHash(panel, todoSub = 'today') {
     if (panel === 'paint') return '#paint';
     if (panel === 'timer') return '#timer';
+    if (panel === 'calculator') return '#calc';
     if (panel === 'wake') return '#wake';
     if (panel === 'latex') return '#latex';
     if (panel === 'notes') return '#notes';

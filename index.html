@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/wake.css">
   <link rel="stylesheet" href="css/latex.css">
   <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="css/calculator.css">
   <script src="js/theme.js"></script>
 </head>
 <body class="app-shell">
@@ -20,6 +21,7 @@
         <button type="button" class="app-tab active" id="app-tab-todo" data-panel="todo" role="tab" aria-selected="true" aria-controls="panel-todo">Todo</button>
         <button type="button" class="app-tab" id="app-tab-paint" data-panel="paint" role="tab" aria-selected="false" aria-controls="panel-paint">Paint</button>
         <button type="button" class="app-tab" id="app-tab-timer" data-panel="timer" role="tab" aria-selected="false" aria-controls="panel-timer">Timer</button>
+        <button type="button" class="app-tab" id="app-tab-calculator" data-panel="calculator" role="tab" aria-selected="false" aria-controls="panel-calculator">Calc</button>
         <button type="button" class="app-tab" id="app-tab-wake" data-panel="wake" role="tab" aria-selected="false" aria-controls="panel-wake">Wake</button>
         <button type="button" class="app-tab" id="app-tab-latex" data-panel="latex" role="tab" aria-selected="false" aria-controls="panel-latex">LaTeX</button>
         <button type="button" class="app-tab" id="app-tab-notes" data-panel="notes" role="tab" aria-selected="false" aria-controls="panel-notes">Notas</button>
@@ -130,6 +132,99 @@
             <canvas id="paint-canvas" width="1000" height="750"></canvas>
             <div class="paint-text-layer" id="paint-text-layer" aria-hidden="true"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-calculator" class="app-panel" role="tabpanel" aria-labelledby="app-tab-calculator" hidden>
+      <div class="calc-google" aria-label="Calculadora">
+        <div class="calc-display">
+          <button type="button" class="calc-history-btn" id="calc-history-btn" aria-expanded="false" aria-controls="calc-history-panel" title="Histórico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H5a7 7 0 1 1 7 7v-2a5 5 0 1 0-5-5h2a3 3 0 1 1 3 3v2a9 9 0 0 0-9-9z"/></svg>
+          </button>
+          <div class="calc-display-text">
+            <div class="calc-expr" id="calc-expr"></div>
+            <div class="calc-main" id="calc-main" aria-live="polite" aria-atomic="true">0</div>
+          </div>
+          <div class="calc-history-panel" id="calc-history-panel" hidden></div>
+        </div>
+
+        <div class="calc-extra-strip" role="group" aria-label="Atalhos extras">
+          <button type="button" class="calc-key calc-key--sci calc-fn-log2" data-action="func" data-func="log2" title="Logaritmo na base 2">log₂</button>
+          <button type="button" class="calc-key calc-key--sci" data-action="reciprocal" title="Um sobre x">1/x</button>
+          <button type="button" class="calc-key calc-key--util" data-action="backspace" title="Apagar último caractere" aria-label="Backspace">⌫</button>
+          <button type="button" class="calc-key calc-key--util" data-action="sign" aria-label="Trocar sinal">±</button>
+        </div>
+
+        <div class="calc-pad calc-pad--wide calc-keys" role="group" aria-label="Teclado científico">
+          <div class="calc-angle" role="group" aria-label="Ângulo">
+            <button type="button" class="calc-angle-btn active" data-action="angle" data-angle="deg">Deg</button>
+            <button type="button" class="calc-angle-btn" data-action="angle" data-angle="rad">Rad</button>
+          </div>
+          <button type="button" class="calc-key calc-key--sci" data-action="factorial" title="Fatorial">x!</button>
+          <button type="button" class="calc-key calc-key--num" data-action="lparen">(</button>
+          <button type="button" class="calc-key calc-key--num" data-action="rparen">)</button>
+          <button type="button" class="calc-key calc-key--num" data-action="percent">%</button>
+          <button type="button" class="calc-key calc-key--util" data-action="clear">AC</button>
+
+          <button type="button" class="calc-key calc-key--sci" data-action="inv" id="calc-inv-btn" title="Inverso">Inv</button>
+          <button type="button" class="calc-key calc-key--sci calc-fn-sin" data-action="func" data-func="sin">sin</button>
+          <button type="button" class="calc-key calc-key--sci calc-fn-ln" data-action="func" data-func="ln">ln</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="7">7</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="8">8</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="9">9</button>
+          <button type="button" class="calc-key calc-key--op" data-op="divide">÷</button>
+
+          <button type="button" class="calc-key calc-key--sci" data-action="const" data-const="pi">π</button>
+          <button type="button" class="calc-key calc-key--sci calc-fn-cos" data-action="func" data-func="cos">cos</button>
+          <button type="button" class="calc-key calc-key--sci calc-fn-log" data-action="func" data-func="log">log</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="4">4</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="5">5</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="6">6</button>
+          <button type="button" class="calc-key calc-key--op" data-op="multiply">×</button>
+
+          <button type="button" class="calc-key calc-key--sci" data-action="const" data-const="e">e</button>
+          <button type="button" class="calc-key calc-key--sci calc-fn-tan" data-action="func" data-func="tan">tan</button>
+          <button type="button" class="calc-key calc-key--sci" data-action="sqrt">√</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="1">1</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="2">2</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="3">3</button>
+          <button type="button" class="calc-key calc-key--op" data-op="subtract">−</button>
+
+          <button type="button" class="calc-key calc-key--sci" data-action="ans">Ans</button>
+          <button type="button" class="calc-key calc-key--sci" data-action="exp" title="Notação científica">EXP</button>
+          <button type="button" class="calc-key calc-key--sci" data-action="power">x<sup>y</sup></button>
+          <button type="button" class="calc-key calc-key--num" data-digit="0">0</button>
+          <button type="button" class="calc-key calc-key--num" data-action="dot">.</button>
+          <button type="button" class="calc-key calc-key--op" data-op="add">+</button>
+          <button type="button" class="calc-key calc-key--eq" data-equals>=</button>
+        </div>
+
+        <div class="calc-pad calc-pad--compact calc-keys" role="group" aria-label="Teclado compacto">
+          <button type="button" class="calc-key calc-key--num" data-action="lparen">(</button>
+          <button type="button" class="calc-key calc-key--num" data-action="rparen">)</button>
+          <button type="button" class="calc-key calc-key--sci" data-action="power">x<sup>y</sup></button>
+          <button type="button" class="calc-key calc-key--sci" data-action="sqrt">√</button>
+          <button type="button" class="calc-key calc-key--util" data-action="clear">AC</button>
+          <button type="button" class="calc-key calc-key--num" data-action="percent">%</button>
+          <button type="button" class="calc-key calc-key--sci" data-action="const" data-const="pi">π</button>
+          <button type="button" class="calc-key calc-key--op" data-op="divide">÷</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="7">7</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="8">8</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="9">9</button>
+          <button type="button" class="calc-key calc-key--op" data-op="multiply">×</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="4">4</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="5">5</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="6">6</button>
+          <button type="button" class="calc-key calc-key--op" data-op="subtract">−</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="1">1</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="2">2</button>
+          <button type="button" class="calc-key calc-key--num" data-digit="3">3</button>
+          <button type="button" class="calc-key calc-key--eq" data-equals>=</button>
+          <button type="button" class="calc-key calc-key--num calc-key--zero" data-digit="0">0</button>
+          <button type="button" class="calc-key calc-key--num" data-action="dot">.</button>
+          <button type="button" class="calc-key calc-key--sci" data-action="ans">Ans</button>
+          <button type="button" class="calc-key calc-key--op" data-op="add">+</button>
         </div>
       </div>
     </section>
@@ -359,6 +454,7 @@
   <script src="js/todo.js"></script>
   <script src="js/paint.js"></script>
   <script src="js/timer.js"></script>
+  <script src="js/calculator.js"></script>
   <script src="js/wake.js"></script>
   <script src="js/latex.js"></script>
   <script src="js/notes.js"></script>
