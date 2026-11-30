@@ -45,9 +45,8 @@
         </section>
 
         <p class="wake-note">
-          Segura a <strong>tela</strong> via Wake Lock (não o sono completo do Mac/PC). Precisa de
-          <strong>localhost</strong> ou <strong>HTTPS</strong> — abrir o arquivo direto (<code>file://</code>) não ativa as APIs.
-          Não move o cursor do sistema.
+          Ao <strong>Iniciar</strong>: Wake Lock + vídeo/MP3 silenciosos (como movemycursor.com). Opção
+          <strong>PiP</strong> ajuda em outra aba. Não move o mouse do sistema.
         </p>
         <p class="wake-hint" id="wake-hint" aria-live="polite"></p>
 
@@ -55,7 +54,8 @@
           <button type="button" id="wake-toggle" class="wake-primary">Iniciar</button>
         </div>
 
-        <video id="wake-pip-video" class="wake-hidden-media" muted playsinline></video>
+        <audio id="wake-keep-audio" class="wake-hidden-media" loop preload="auto" aria-hidden="true"></audio>
+        <video id="wake-pip-video" class="wake-hidden-media" muted autoplay playsinline></video>
       </div>
     </section>
   </main>

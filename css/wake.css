@@ -1,5 +1,6 @@
 /* Wake — manter tela / aba ativa */
 .wake-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: clamp(18px, 3.5vh, 26px);
@@ -120,11 +121,14 @@
   font-weight: 600;
 }
 
+/* Não esconder fora da tela — Chrome pausa mídia “invisível” longe do viewport */
 .wake-hidden-media {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
   pointer-events: none;
-  left: -9999px;
+  left: 0;
+  top: 0;
+  z-index: 0;
 }
